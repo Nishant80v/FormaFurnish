@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Generate Placeholder Images</title>
+</head>
+<body>
+    <canvas id="canvas" width="400" height="300"></canvas>
+    <script>
+        const categories = ['sofas', 'beds', 'chairs', 'tables', 'wardrobes', 'office', 'outdoor', 'kids', 'accessories'];
+        const colors = ['#8B4513', '#D2691E', '#CD853F', '#DEB887', '#F5DEB3', '#A0522D', '#D2B48C', '#BC8F8F', '#F4A460'];
+        
+        function generateImage(category, index) {
+            const canvas = document.getElementById('canvas');
+            const ctx = canvas.getContext('2d');
+            
+            // Clear canvas
+            ctx.clearRect(0, 0, 400, 300);
+            
+            // Background
+            ctx.fillStyle = colors[index % colors.length];
+            ctx.fillRect(0, 0, 400, 300);
+            
+            // Add text
+            ctx.fillStyle = 'white';
+            ctx.font = 'bold 24px Arial';
+            ctx.textAlign = 'center';
+            ctx.fillText(category.toUpperCase(), 200, 150);
+            ctx.font = '16px Arial';
+            ctx.fillText(`Product ${index + 1}`, 200, 180);
+            
+            // Download image
+            const link = document.createElement('a');
+            link.download = `${category}-${index + 1}.jpg`;
+            link.href = canvas.toDataURL('image/jpeg');
+            link.click();
+        }
+        
+        // Generate images for each category
+        categories.forEach((category, categoryIndex) => {
+            for (let i = 0; i < 5; i++) {
+                setTimeout(() => generateImage(category, i), i * 100);
+            }
+        });
+    </script>
+</body>
+</html>
+
+
+
+
+
+
