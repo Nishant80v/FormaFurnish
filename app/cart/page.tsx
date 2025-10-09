@@ -544,6 +544,7 @@ export default function CartPage() {
           </Box>
         </Box>
       </Box>
+      
       </Container>
     </Box>
   )
