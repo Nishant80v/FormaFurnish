@@ -1,26 +1,54 @@
 import { createTheme } from '@mui/material/styles'
 
 export const theme = createTheme({
+  typography: {
+    fontFamily: "'Poppins', sans-serif",
+    h1: {
+      fontSize: '48px',
+      fontWeight: 700,
+      lineHeight: 1.2,
+    },
+    h2: {
+      fontSize: '32px',
+      fontWeight: 600,
+      lineHeight: 1.3,
+    },
+    h3: {
+      fontSize: '24px',
+      fontWeight: 500,
+      lineHeight: 1.4,
+    },
+    body1: {
+      fontSize: '16px',
+      fontWeight: 400,
+      lineHeight: 1.6,
+    },
+    body2: {
+      fontSize: '14px',
+      fontWeight: 400,
+      lineHeight: 1.5,
+    },
+  },
   palette: {
     primary: {
-      main: '#8B7355',
-      light: '#A98B69',
-      dark: '#6B5A45',
+      main: '#4E342E',
+      light: '#6D4C41',
+      dark: '#3E2723',
       contrastText: '#ffffff',
     },
     secondary: {
-      main: '#7A9E9F',
-      light: '#9BB3B4',
-      dark: '#5A7A7B',
+      main: '#C49A6C',
+      light: '#D4B896',
+      dark: '#B08A5A',
       contrastText: '#ffffff',
     },
     background: {
-      default: '#FAF7F2',
+      default: '#FAF9F7',
       paper: '#FFFFFF',
     },
     text: {
-      primary: '#2D2D2D',
-      secondary: '#666666',
+      primary: '#212121',
+      secondary: '#555555',
       disabled: '#999999',
     },
     success: {
@@ -30,7 +58,7 @@ export const theme = createTheme({
       contrastText: '#ffffff',
     },
     error: {
-      main: '#E74C3C',
+      main: '#D32F2F',
       light: '#F1948A',
       dark: '#C0392B',
       contrastText: '#ffffff',
@@ -42,9 +70,9 @@ export const theme = createTheme({
       contrastText: '#ffffff',
     },
     info: {
-      main: '#7A9E9F',
-      light: '#9BB3B4',
-      dark: '#5A7A7B',
+      main: '#4E342E',
+      light: '#6D4C41',
+      dark: '#3E2723',
       contrastText: '#ffffff',
     },
   },

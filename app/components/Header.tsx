@@ -128,7 +128,12 @@ export default function Header() {
 
   return (
     <>
-      <AppBar position="sticky" sx={{ backgroundColor: '#FFFFFF', color: '#2D2D2D', boxShadow: '0 1px 3px rgba(0, 0, 0, 0.1)' }}>
+        <AppBar position="sticky" sx={{ 
+          backgroundColor: '#FFFFFF', 
+          color: '#212121', 
+          boxShadow: '0 2px 8px rgba(0, 0, 0, 0.1)',
+          backdropFilter: 'blur(10px)'
+        }}>
         <Toolbar>
           {isMobile && (
             <IconButton

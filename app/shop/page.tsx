@@ -135,7 +135,10 @@ export default function ShopPage() {
   const currentProducts = filteredProducts.slice(startIndex, endIndex)
 
   return (
-    <Box sx={{ backgroundColor: '#FAF7F2', minHeight: '100vh' }}>
+    <Box sx={{ 
+      backgroundColor: '#FAF9F7',
+      minHeight: '100vh'
+    }}>
       {/* Mobile Sidebar */}
       <MobileSidebar
         open={showFilters}
@@ -164,7 +167,7 @@ export default function ShopPage() {
         <Box sx={{ 
           width: { xs: 0, md: 280 },
           flexShrink: 0,
-          backgroundColor: '#ffffff',
+          backgroundColor: '#FFFFFF',
           borderRight: '1px solid #E5E5E5',
           position: 'fixed',
           top: 64,
@@ -172,7 +175,8 @@ export default function ShopPage() {
           height: 'calc(100vh - 64px)',
           zIndex: 1000,
           overflowY: 'auto',
-          display: { xs: showFilters ? 'block' : 'none', md: 'block' }
+          display: { xs: showFilters ? 'block' : 'none', md: 'block' },
+          boxShadow: '2px 0 8px rgba(0,0,0,0.1)'
         }}>
           <Box sx={{ p: 2 }}>
             <CategorySidebar
@@ -214,71 +218,95 @@ export default function ShopPage() {
               </Typography>
             </Breadcrumbs>
 
-            <Typography variant="h3" component="h1" gutterBottom sx={{ fontWeight: 'bold', mb: 4 }}>
-              Shop All Products
-            </Typography>
-
-            {/* Search and Filter Bar */}
-            <Box sx={{ mb: 4 }}>
-              <Grid container spacing={2} alignItems="center">
-                <Grid item xs={12} md={6}>
+            {/* Shop Header */}
+            <Box sx={{ 
+              mb: 3, 
+              backgroundColor: '#FFFFFF',
+              borderRadius: '8px',
+              p: 3,
+              boxShadow: '0 4px 12px rgba(0,0,0,0.08)'
+            }}>
+              <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 3 }}>
+                <Box sx={{ display: 'flex', alignItems: 'center', gap: 2 }}>
+                  <Typography variant="h4"  sx={{ 
+                    fontWeight: 700, 
+                    color: '#212121',
+                    fontSize: { xs: '1.5rem', md: '2rem' }
+                  }}>
+                    Shop All Products
+                  </Typography>
+                  <Typography variant="body1" color="text.secondary" sx={{ 
+                    fontSize: '0.9rem',
+                    display: { xs: 'none', sm: 'block' }
+                  }}>
+                    Discover our complete collection of premium furniture
+                  </Typography>
+                  <Typography variant="body2" color="text.secondary" sx={{ 
+                    fontWeight: 500,
+                    backgroundColor: '#f5f5f5',
+                    px: 1.5,
+                    py: 0.5,
+                    borderRadius: 1,
+                    fontSize: '0.8rem'
+                  }}>
+                    {filteredProducts.length} products
+                  </Typography>
+                </Box>
+                
+                {/* Search and Sort */}
+                <Box sx={{ display: 'flex', gap: 2, alignItems: 'center', minWidth: { xs: '300px', md: '400px' } }}>
                   <TextField
-                    fullWidth
                     placeholder="Search all products..."
                     value={searchQuery}
                     onChange={(e) => setSearchQuery(e.target.value)}
+                    size="small"
                     InputProps={{
                       startAdornment: (
                         <InputAdornment position="start">
-                          <SearchIcon />
+                          <SearchIcon sx={{ color: '#C49A6C', fontSize: '1.2rem' }} />
                         </InputAdornment>
                       ),
                     }}
+                    sx={{
+                      flex: 1,
+                      '& .MuiOutlinedInput-root': {
+                        borderRadius: '8px',
+                        '&:hover .MuiOutlinedInput-notchedOutline': {
+                          borderColor: '#C49A6C',
+                        },
+                        '&.Mui-focused .MuiOutlinedInput-notchedOutline': {
+                          borderColor: '#C49A6C',
+                        },
+                      },
+                    }}
                   />
-                </Grid>
-                <Grid item xs={12} md={3}>
-                  <FormControl fullWidth>
-                    <InputLabel>Category</InputLabel>
+                  <FormControl size="small" sx={{ minWidth: 120 }}>
+                    <InputLabel>Sort By</InputLabel>
                     <Select
-                      value={selectedCategory}
-                      onChange={(e) => setSelectedCategory(e.target.value)}
-                      label="Category"
+                      value={sortBy}
+                      onChange={(e) => setSortBy(e.target.value)}
+                      label="Sort By"
+                      sx={{
+                        borderRadius: '8px',
+                        '& .MuiOutlinedInput-notchedOutline': {
+                          borderColor: '#E5E5E5',
+                        },
+                        '&:hover .MuiOutlinedInput-notchedOutline': {
+                          borderColor: '#C49A6C',
+                        },
+                        '&.Mui-focused .MuiOutlinedInput-notchedOutline': {
+                          borderColor: '#C49A6C',
+                        },
+                      }}
                     >
-                      <MenuItem value="">All Categories</MenuItem>
-                      {categories.map((category) => (
-                        <MenuItem key={category} value={category}>
-                          {category}
-                        </MenuItem>
-                      ))}
+                      <MenuItem value="name">Name</MenuItem>
+                      <MenuItem value="price-low">Price: Low to High</MenuItem>
+                      <MenuItem value="price-high">Price: High to Low</MenuItem>
+                      <MenuItem value="rating">Rating</MenuItem>
                     </Select>
                   </FormControl>
-                </Grid>
-                <Grid item xs={12} md={3}>
-                  <Box sx={{ display: 'flex', gap: 2, alignItems: 'center' }}>
-                    <FormControl fullWidth>
-                      <InputLabel>Sort By</InputLabel>
-                      <Select
-                        value={sortBy}
-                        onChange={(e) => setSortBy(e.target.value)}
-                        label="Sort By"
-                      >
-                        <MenuItem value="name">Name</MenuItem>
-                        <MenuItem value="price-low">Price: Low to High</MenuItem>
-                        <MenuItem value="price-high">Price: High to Low</MenuItem>
-                        <MenuItem value="rating">Rating</MenuItem>
-                      </Select>
-                    </FormControl>
-                    <Button
-                      variant="outlined"
-                      startIcon={<FilterIcon />}
-                      onClick={() => setShowFilters(!showFilters)}
-                      sx={{ display: { xs: 'flex', md: 'none' }, minWidth: 'auto' }}
-                    >
-                      Filters
-                    </Button>
-                  </Box>
-                </Grid>
-              </Grid>
+                </Box>
+              </Box>
             </Box>
 
             {/* Products Grid */}
@@ -304,29 +332,58 @@ export default function ShopPage() {
                       width: '100%',
                       display: 'flex',
                       flexDirection: 'column',
-                      transition: 'transform 0.2s',
+                      borderRadius: '16px',
+                      overflow: 'hidden',
+                      background: '#FFFFFF',
+                      boxShadow: '0 4px 12px rgba(0,0,0,0.08)',
+                      transition: 'all 0.3s ease',
                       '&:hover': {
-                        transform: 'translateY(-4px)',
-                        boxShadow: 4,
+                        transform: 'scale(1.02)',
+                        boxShadow: '0 8px 24px rgba(0,0,0,0.12)',
+                        '& .product-image': {
+                          transform: 'scale(1.05)'
+                        },
+                        '& .product-actions': {
+                          opacity: 1,
+                          transform: 'translateY(0)'
+                        }
                       },
                     }}
                   >
-                    <Box sx={{ position: 'relative', height: 250, overflow: 'hidden' }}>
+                    <Box sx={{ 
+                      position: 'relative', 
+                      height: 280, 
+                      overflow: 'hidden',
+                      borderRadius: '16px 16px 0 0',
+                      zIndex: 2
+                    }}>
                       <CardMedia
                         component="img"
-                        height="250"
+                        height="280"
                         image={product.image}
                         alt={product.name}
+                        className="product-image"
                         sx={{ 
                           objectFit: 'cover',
                           width: '100%',
                           height: '100%',
-                          transition: 'transform 0.3s ease',
-                          '&:hover': {
-                            transform: 'scale(1.05)'
-                          }
+                          transition: 'transform 0.4s ease',
+                          zIndex: 0
                         }}
                       />
+                      
+                      {/* Gradient Overlay */}
+                      <Box sx={{
+                        position: 'absolute',
+                        top: 0,
+                        left: 0,
+                        right: 0,
+                        bottom: 0,
+                        background: 'linear-gradient(135deg, rgba(0,0,0,0.1), rgba(0,0,0,0.05))',
+                        zIndex: 1,
+                        opacity: 0,
+                        transition: 'opacity 0.3s ease'
+                      }} />
                       {product.tags.includes('SALE') && (
                         <Chip
                           label="SALE"
@@ -352,20 +409,33 @@ export default function ShopPage() {
                         />
                       )}
                       <Box
+                        className="product-actions"
                         sx={{
                           position: 'absolute',
-                          top: 8,
-                          right: 8,
+                          top: 16,
+                          right: 16,
                           display: 'flex',
                           flexDirection: 'column',
-                          gap: 1,
+                          gap: 1.5,
+                          opacity: 0,
+                          transform: 'translateY(-10px)',
+                          transition: 'all 0.3s ease',
+                          zIndex: 3
                         }}
                       >
                         <IconButton
                           size="small"
                           sx={{
-                            backgroundColor: 'rgba(255,255,255,0.9)',
-                            '&:hover': { backgroundColor: 'white' },
+                            backgroundColor: 'rgba(255,255,255,0.95)',
+                            backdropFilter: 'blur(10px)',
+                            boxShadow: '0 4px 12px rgba(0,0,0,0.15)',
+                            border: '1px solid rgba(255,255,255,0.2)',
+                            '&:hover': { 
+                              backgroundColor: '#8B7355',
+                              color: 'white',
+                              transform: 'scale(1.1)'
+                            },
+                            transition: 'all 0.3s ease'
                           }}
                         >
                           <WishlistIcon fontSize="small" />
@@ -375,8 +445,16 @@ export default function ShopPage() {
                           component={Link}
                           href={`/products/${product.id}`}
                           sx={{
-                            backgroundColor: 'rgba(255,255,255,0.9)',
-                            '&:hover': { backgroundColor: 'white' },
+                            backgroundColor: 'rgba(255,255,255,0.95)',
+                            backdropFilter: 'blur(10px)',
+                            boxShadow: '0 4px 12px rgba(0,0,0,0.15)',
+                            border: '1px solid rgba(255,255,255,0.2)',
+                            '&:hover': { 
+                              backgroundColor: '#8B7355',
+                              color: 'white',
+                              transform: 'scale(1.1)'
+                            },
+                            transition: 'all 0.3s ease'
                           }}
                         >
                           <ViewIcon fontSize="small" />
@@ -384,47 +462,61 @@ export default function ShopPage() {
                       </Box>
                     </Box>
 
-                    <CardContent sx={{ flexGrow: 1, display: 'flex', flexDirection: 'column' }}>
+                    <CardContent sx={{ 
+                      flexGrow: 1, 
+                      display: 'flex', 
+                      flexDirection: 'column', 
+                      p: 2,
+                      zIndex: 2,
+                      position: 'relative'
+                    }}>
                       <Typography
                         variant="h6"
                         component="h3"
                         gutterBottom
                         sx={{
                           fontWeight: 'bold',
+                          color: '#2D2D2D',
+                          fontSize: '1rem',
                           overflow: 'hidden',
                           textOverflow: 'ellipsis',
                           display: '-webkit-box',
-                          WebkitLineClamp: 2,
+                          WebkitLineClamp: 1,
                           WebkitBoxOrient: 'vertical',
+                          lineHeight: 1.3,
+                          mb: 0.5
                         }}
                       >
                         {product.name}
                       </Typography>
 
-                      <Box sx={{ display: 'flex', alignItems: 'center', mb: 1 }}>
-                        <Rating value={product.rating} precision={0.1} size="small" readOnly />
-                        <Typography variant="body2" color="text.secondary" sx={{ ml: 1 }}>
-                          ({product.reviewCount})
-                        </Typography>
-                      </Box>
-
-                      <Box sx={{ display: 'flex', alignItems: 'center', gap: 1, mb: 2 }}>
+                      <Box sx={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', mb: 1 }}>
+                        <Box sx={{ display: 'flex', alignItems: 'center' }}>
+                          <Rating 
+                            value={product.rating} 
+                            precision={0.1} 
+                            size="small" 
+                            readOnly 
+                            sx={{
+                              '& .MuiRating-iconFilled': {
+                                color: '#FFD700'
+                              }
+                            }}
+                          />
+                          <Typography variant="body2" color="text.secondary" sx={{ ml: 0.5, fontSize: '0.75rem' }}>
+                            ({product.reviewCount})
+                          </Typography>
+                        </Box>
                         <Typography
                           variant="h6"
-                          color="primary"
-                          sx={{ fontWeight: 'bold' }}
+                          sx={{ 
+                            fontWeight: 600,
+                            color: '#C49A6C',
+                            fontSize: '18px'
+                          }}
                         >
                           ${product.price}
                         </Typography>
-                        {product.originalPrice && (
-                          <Typography
-                            variant="body2"
-                            color="text.secondary"
-                            sx={{ textDecoration: 'line-through' }}
-                          >
-                            ${product.originalPrice}
-                          </Typography>
-                        )}
                       </Box>
 
                       <Button
@@ -432,7 +524,21 @@ export default function ShopPage() {
                         fullWidth
                         startIcon={<CartIcon />}
                         onClick={() => handleAddToCart(product)}
-                        sx={{ mt: 'auto' }}
+                        sx={{ 
+                          mt: 'auto', 
+                          py: 1.5,
+                          fontSize: '14px',
+                          fontWeight: 600,
+                          borderRadius: '8px',
+                          backgroundColor: '#C49A6C',
+                          textTransform: 'none',
+                          '&:hover': {
+                            backgroundColor: '#B08A5A',
+                            transform: 'translateY(-2px)',
+                            boxShadow: '0 4px 12px rgba(196, 154, 108, 0.3)'
+                          },
+                          transition: 'all 0.3s ease'
+                        }}
                       >
                         Add to Cart
                       </Button>
@@ -442,16 +548,94 @@ export default function ShopPage() {
               ))}
             </Box>
 
-            {/* Pagination */}
+            {/* Beautiful Pagination */}
             {totalPages > 1 && (
-              <Box sx={{ display: 'flex', justifyContent: 'center', mt: 4 }}>
-                <Pagination
-                  count={totalPages}
-                  page={currentPage}
-                  onChange={(_, page) => setCurrentPage(page)}
-                  color="primary"
-                  size="large"
-                />
+              <Box sx={{ 
+                display: 'flex', 
+                justifyContent: 'center', 
+                mt: 6,
+                position: 'relative'
+              }}>
+                <Box sx={{
+                  backgroundColor: '#FFFFFF',
+                  borderRadius: '16px',
+                  p: 4,
+                  boxShadow: '0 4px 12px rgba(0,0,0,0.08)',
+                  border: '1px solid #E5E5E5'
+                }}>
+                  <Pagination
+                    count={totalPages}
+                    page={currentPage}
+                    onChange={(_, page) => setCurrentPage(page)}
+                    showFirstButton
+                    showLastButton
+                    size="large"
+                    sx={{
+                      '& .MuiPaginationItem-root': {
+                        minWidth: 48,
+                        height: 48,
+                        borderRadius: '8px',
+                        fontWeight: 600,
+                        fontSize: '14px',
+                        color: '#212121',
+                        border: '1px solid #E5E5E5',
+                        backgroundColor: '#FFFFFF',
+                        transition: 'all 0.3s ease',
+                        '&:hover': {
+                          backgroundColor: '#C49A6C',
+                          color: 'white',
+                          borderColor: '#C49A6C',
+                          transform: 'translateY(-2px)',
+                          boxShadow: '0 4px 12px rgba(196, 154, 108, 0.3)'
+                        },
+                        '&.Mui-selected': {
+                          backgroundColor: '#C49A6C',
+                          color: 'white',
+                          borderColor: '#C49A6C',
+                          boxShadow: '0 4px 16px rgba(196, 154, 108, 0.4)',
+                          '&:hover': {
+                            backgroundColor: '#B08A5A',
+                            transform: 'translateY(-2px)',
+                            boxShadow: '0 6px 20px rgba(196, 154, 108, 0.5)'
+                          }
+                        }
+                      }
+                    }}
+                  />
+                  
+                  {/* Page Info */}
+                  <Box sx={{ 
+                    display: 'flex', 
+                    justifyContent: 'center', 
+                    alignItems: 'center', 
+                    mt: 2,
+                    gap: 2,
+                    position: 'relative',
+                    zIndex: 1
+                  }}>
+                    <Typography variant="body2" sx={{ 
+                      color: '#C49A6C', 
+                      fontWeight: 600,
+                      fontSize: '14px'
+                    }}>
+                      Page {currentPage} of {totalPages}
+                    </Typography>
+                    <Box sx={{ 
+                      width: 4, 
+                      height: 4, 
+                      borderRadius: '50%', 
+                      backgroundColor: '#C49A6C',
+                      opacity: 0.6
+                    }} />
+                    <Typography variant="body2" sx={{ 
+                      color: '#C49A6C', 
+                      fontWeight: 600,
+                      fontSize: '14px'
+                    }}>
+                      {filteredProducts.length} products total
+                    </Typography>
+                  </Box>
+                </Box>
               </Box>
             )}
           </Container>

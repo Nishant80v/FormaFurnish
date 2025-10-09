@@ -55,33 +55,37 @@ export default function CartPage() {
 
   if (cartItems.length === 0) {
     return (
-      <Box sx={{ backgroundColor: '#FAF7F2', minHeight: '100vh' }}>
+      <Box sx={{ backgroundColor: '#FAF9F7', minHeight: '100vh' }}>
         <Container maxWidth="lg" sx={{ py: 8 }}>
           <Box sx={{ 
             textAlign: 'center',
-            backgroundColor: '#ffffff',
-            borderRadius: 3,
-            p: 6,
-            boxShadow: '0 2px 8px rgba(0,0,0,0.1)'
+            backgroundColor: '#FFFFFF',
+            borderRadius: '16px',
+            p: 8,
+            boxShadow: '0 4px 12px rgba(0,0,0,0.08)',
+            border: '1px solid #E5E5E5'
           }}>
             <CartIcon sx={{ 
-              fontSize: 100, 
-              color: '#8B7355', 
-              mb: 3,
+              fontSize: 120, 
+              color: '#C49A6C', 
+              mb: 4,
               opacity: 0.8
             }} />
             <Typography variant="h3" gutterBottom sx={{ 
               fontWeight: 700, 
-              color: '#2D2D2D',
-              mb: 2
+              color: '#212121',
+              mb: 3,
+              fontSize: { xs: '2rem', md: '3rem' }
             }}>
               Your cart is empty
             </Typography>
-            <Typography variant="h6" color="text.secondary" sx={{ 
-              mb: 4,
-              maxWidth: 500,
+            <Typography variant="h6" sx={{ 
+              mb: 6,
+              maxWidth: 600,
               mx: 'auto',
-              lineHeight: 1.6
+              lineHeight: 1.6,
+              color: '#555555',
+              fontSize: '1.1rem'
             }}>
               Looks like you haven't added any items to your cart yet. Start exploring our amazing furniture collection!
             </Typography>
@@ -92,13 +96,18 @@ export default function CartPage() {
               href="/shop"
               sx={{ 
                 px: 6,
-                py: 2,
+                py: 2.5,
                 fontSize: '1.1rem',
-                borderRadius: 2,
-                backgroundColor: '#8B7355',
+                fontWeight: 600,
+                borderRadius: '8px',
+                backgroundColor: '#C49A6C',
+                textTransform: 'none',
                 '&:hover': {
-                  backgroundColor: '#6B5A45',
-                }
+                  backgroundColor: '#B08A5A',
+                  transform: 'translateY(-2px)',
+                  boxShadow: '0 6px 20px rgba(196, 154, 108, 0.4)'
+                },
+                transition: 'all 0.3s ease'
               }}
             >
               Start Shopping
@@ -110,27 +119,37 @@ export default function CartPage() {
   }
 
   return (
-    <Box sx={{ backgroundColor: '#FAF7F2', minHeight: '100vh' }}>
+    <Box sx={{ backgroundColor: '#FAF9F7', minHeight: '100vh' }}>
       <Container maxWidth="lg" sx={{ py: 6 }}>
         {/* Header */}
-        <Box sx={{ mb: 6, textAlign: 'center' }}>
+        <Box sx={{ 
+          mb: 6,
+          backgroundColor: '#FFFFFF',
+          borderRadius: '16px',
+          p: 4,
+          boxShadow: '0 4px 12px rgba(0,0,0,0.08)',
+          border: '1px solid #E5E5E5',
+          textAlign: 'center'
+        }}>
           <Typography variant="h2" component="h1" gutterBottom sx={{ 
             fontWeight: 700, 
-            color: '#2c2c2c',
+            color: '#212121',
             fontSize: { xs: '2rem', md: '2.5rem' },
             mb: 2
           }}>
             Shopping Cart
           </Typography>
-          <Typography variant="h6" color="text.secondary" sx={{ 
-            backgroundColor: '#ffffff',
+          <Typography variant="h6" sx={{ 
+            backgroundColor: '#C49A6C',
+            color: '#FFFFFF',
             px: 3,
-            py: 1,
-            borderRadius: 2,
+            py: 1.5,
+            borderRadius: '8px',
             display: 'inline-block',
-            boxShadow: '0 2px 4px rgba(0,0,0,0.1)'
+            fontWeight: 600,
+            fontSize: '1rem'
           }}>
-            {itemCount} {itemCount === 1 ? 'item' : 'items'}
+            {itemCount} {itemCount === 1 ? 'item' : 'items'} in your cart
           </Typography>
         </Box>
 
@@ -143,33 +162,35 @@ export default function CartPage() {
         {/* Cart Items */}
         <Box sx={{ flex: { xs: '1', md: '2' }, width: '100%' }}>
           <Card sx={{ 
-            borderRadius: 3,
-            boxShadow: '0 2px 8px rgba(0,0,0,0.1)',
+            borderRadius: '16px',
+            boxShadow: '0 4px 12px rgba(0,0,0,0.08)',
+            border: '1px solid #E5E5E5',
             overflow: 'hidden'
           }}>
             <CardContent sx={{ p: 0 }}>
               <TableContainer>
                 <Table>
-                  <TableHead sx={{ backgroundColor: '#f8f9fa' }}>
+                  <TableHead sx={{ backgroundColor: '#FAF9F7' }}>
                     <TableRow>
-                      <TableCell sx={{ fontWeight: 600, color: '#2c2c2c' }}>Product</TableCell>
-                      <TableCell align="center" sx={{ fontWeight: 600, color: '#2c2c2c' }}>Quantity</TableCell>
-                      <TableCell align="right" sx={{ fontWeight: 600, color: '#2c2c2c' }}>Price</TableCell>
-                      <TableCell align="right" sx={{ fontWeight: 600, color: '#2c2c2c' }}>Total</TableCell>
-                      <TableCell align="center" sx={{ fontWeight: 600, color: '#2c2c2c' }}>Action</TableCell>
+                      <TableCell sx={{ fontWeight: 600, color: '#212121', fontSize: '1rem' }}>Product</TableCell>
+                      <TableCell align="center" sx={{ fontWeight: 600, color: '#212121', fontSize: '1rem' }}>Quantity</TableCell>
+                      <TableCell align="right" sx={{ fontWeight: 600, color: '#212121', fontSize: '1rem' }}>Price</TableCell>
+                      <TableCell align="right" sx={{ fontWeight: 600, color: '#212121', fontSize: '1rem' }}>Total</TableCell>
+                      <TableCell align="center" sx={{ fontWeight: 600, color: '#212121', fontSize: '1rem' }}>Action</TableCell>
                     </TableRow>
                   </TableHead>
                   <TableBody>
                     {cartItems.map((item) => (
-                      <TableRow key={item.product.id}>
+                      <TableRow key={item.product.id} sx={{ '&:hover': { backgroundColor: '#FAF9F7' } }}>
                         <TableCell>
                           <Box sx={{ display: 'flex', alignItems: 'center', gap: 3 }}>
                             <Box sx={{ 
-                              width: 100, 
-                              height: 100, 
-                              borderRadius: 2,
+                              width: 120, 
+                              height: 120, 
+                              borderRadius: '12px',
                               overflow: 'hidden',
-                              boxShadow: '0 2px 4px rgba(0,0,0,0.1)'
+                              boxShadow: '0 4px 12px rgba(0,0,0,0.08)',
+                              border: '1px solid #E5E5E5'
                             }}>
                               <CardMedia
                                 component="img"
@@ -189,15 +210,23 @@ export default function CartPage() {
                             <Box>
                               <Typography variant="h6" sx={{ 
                                 fontWeight: 600,
-                                color: '#2D2D2D',
-                                mb: 1
+                                color: '#212121',
+                                mb: 1,
+                                fontSize: '1.1rem'
                               }}>
                                 {item.product.name}
                               </Typography>
-                              <Typography variant="body2" color="text.secondary" sx={{ mb: 0.5 }}>
+                              <Typography variant="body2" sx={{ 
+                                color: '#555555',
+                                mb: 0.5,
+                                fontSize: '0.9rem'
+                              }}>
                                 {item.product.category} • {item.product.material}
                               </Typography>
-                              <Typography variant="body2" color="text.secondary">
+                              <Typography variant="body2" sx={{ 
+                                color: '#555555',
+                                fontSize: '0.9rem'
+                              }}>
                                 Color: {item.product.color}
                               </Typography>
                             </Box>
@@ -208,20 +237,24 @@ export default function CartPage() {
                             display: 'flex', 
                             alignItems: 'center', 
                             gap: 1,
-                            backgroundColor: '#f8f9fa',
-                            borderRadius: 2,
-                            p: 1,
+                            backgroundColor: '#FAF9F7',
+                            borderRadius: '8px',
+                            p: 1.5,
                             width: 'fit-content',
-                            mx: 'auto'
+                            mx: 'auto',
+                            border: '1px solid #E5E5E5'
                           }}>
                             <IconButton
                               size="small"
                               onClick={() => handleUpdateQuantity(item.product.id, item.quantity - 1)}
                               sx={{
-                                backgroundColor: '#ffffff',
+                                backgroundColor: '#FFFFFF',
+                                color: '#C49A6C',
                                 '&:hover': {
-                                  backgroundColor: '#e9ecef',
-                                }
+                                  backgroundColor: '#C49A6C',
+                                  color: '#FFFFFF',
+                                },
+                                borderRadius: '6px'
                               }}
                             >
                               <RemoveIcon fontSize="small" />
@@ -230,7 +263,8 @@ export default function CartPage() {
                               minWidth: 40, 
                               textAlign: 'center',
                               fontWeight: 600,
-                              color: '#2c2c2c'
+                              color: '#212121',
+                              fontSize: '1rem'
                             }}>
                               {item.quantity}
                             </Typography>
@@ -238,10 +272,13 @@ export default function CartPage() {
                               size="small"
                               onClick={() => handleUpdateQuantity(item.product.id, item.quantity + 1)}
                               sx={{
-                                backgroundColor: '#ffffff',
+                                backgroundColor: '#FFFFFF',
+                                color: '#C49A6C',
                                 '&:hover': {
-                                  backgroundColor: '#e9ecef',
-                                }
+                                  backgroundColor: '#C49A6C',
+                                  color: '#FFFFFF',
+                                },
+                                borderRadius: '6px'
                               }}
                             >
                               <AddIcon fontSize="small" />
@@ -251,15 +288,17 @@ export default function CartPage() {
                         <TableCell align="right">
                           <Typography variant="h6" sx={{ 
                             fontWeight: 600,
-                            color: '#2c2c2c'
+                            color: '#212121',
+                            fontSize: '1.1rem'
                           }}>
-                            ${item.product.price}
+                            ${item.product.price.toFixed(2)}
                           </Typography>
                         </TableCell>
                         <TableCell align="right">
                           <Typography variant="h6" sx={{ 
-                            fontWeight: 700,
-                            color: '#667eea'
+                            fontWeight: 600,
+                            color: '#C49A6C',
+                            fontSize: '1.2rem'
                           }}>
                             ${(item.product.price * item.quantity).toFixed(2)}
                           </Typography>
@@ -268,12 +307,14 @@ export default function CartPage() {
                           <IconButton
                             onClick={() => handleRemoveItem(item.product.id)}
                             sx={{
-                              color: '#dc3545',
-                              backgroundColor: '#fff5f5',
+                              color: '#D32F2F',
+                              backgroundColor: '#FFEBEE',
                               '&:hover': {
-                                backgroundColor: '#fed7d7',
-                                color: '#c53030'
-                              }
+                                backgroundColor: '#D32F2F',
+                                color: '#FFFFFF',
+                              },
+                              borderRadius: '8px',
+                              p: 1
                             }}
                           >
                             <DeleteIcon />
@@ -301,12 +342,13 @@ export default function CartPage() {
               sx={{
                 px: 4,
                 py: 1.5,
-                borderRadius: 2,
-                borderColor: '#667eea',
-                color: '#8B7355',
+                borderRadius: '8px',
+                borderColor: '#C49A6C',
+                color: '#C49A6C',
+                fontWeight: 600,
                 '&:hover': {
-                  borderColor: '#5a6fd8',
-                  backgroundColor: 'rgba(102, 126, 234, 0.04)',
+                  borderColor: '#B08A5A',
+                  backgroundColor: 'rgba(196, 154, 108, 0.04)',
                 }
               }}
             >
@@ -318,12 +360,13 @@ export default function CartPage() {
               sx={{
                 px: 4,
                 py: 1.5,
-                borderRadius: 2,
-                borderColor: '#dc3545',
-                color: '#dc3545',
+                borderRadius: '8px',
+                borderColor: '#D32F2F',
+                color: '#D32F2F',
+                fontWeight: 600,
                 '&:hover': {
-                  borderColor: '#c53030',
-                  backgroundColor: 'rgba(220, 53, 69, 0.04)',
+                  borderColor: '#C0392B',
+                  backgroundColor: 'rgba(211, 47, 47, 0.04)',
                 }
               }}
             >
@@ -344,15 +387,16 @@ export default function CartPage() {
             height: 'fit-content'
           }}>
             <Card sx={{ 
-              borderRadius: 3,
-              boxShadow: '0 4px 12px rgba(0,0,0,0.15)',
-              border: '1px solid #e0e0e0'
+              borderRadius: '16px',
+              boxShadow: '0 4px 12px rgba(0,0,0,0.08)',
+              border: '1px solid #E5E5E5'
             }}>
-            <CardContent sx={{ p: 3 }}>
+            <CardContent sx={{ p: 4 }}>
               <Typography variant="h5" gutterBottom sx={{ 
                 fontWeight: 700,
-                color: '#2D2D2D',
-                mb: 3
+                color: '#212121',
+                mb: 4,
+                fontSize: '1.5rem'
               }}>
                 Order Summary
               </Typography>
@@ -361,50 +405,53 @@ export default function CartPage() {
                 display: 'flex', 
                 justifyContent: 'space-between', 
                 mb: 2,
-                p: 2,
-                backgroundColor: '#f8f9fa',
-                borderRadius: 2
+                p: 3,
+                backgroundColor: '#FAF9F7',
+                borderRadius: '8px',
+                border: '1px solid #E5E5E5'
               }}>
-                <Typography sx={{ fontWeight: 500 }}>Subtotal ({itemCount} items)</Typography>
-                <Typography sx={{ fontWeight: 600 }}>${cartTotal.toFixed(2)}</Typography>
+                <Typography sx={{ fontWeight: 600, color: '#212121' }}>Subtotal ({itemCount} items)</Typography>
+                <Typography sx={{ fontWeight: 600, color: '#212121' }}>${cartTotal.toFixed(2)}</Typography>
               </Box>
               
               <Box sx={{ 
                 display: 'flex', 
                 justifyContent: 'space-between', 
                 mb: 2,
-                p: 2,
-                backgroundColor: '#f8f9fa',
-                borderRadius: 2
+                p: 3,
+                backgroundColor: '#FAF9F7',
+                borderRadius: '8px',
+                border: '1px solid #E5E5E5'
               }}>
-                <Typography sx={{ fontWeight: 500 }}>Shipping</Typography>
-                <Typography sx={{ fontWeight: 600, color: '#28a745' }}>FREE</Typography>
+                <Typography sx={{ fontWeight: 600, color: '#212121' }}>Shipping</Typography>
+                <Typography sx={{ fontWeight: 600, color: '#27AE60' }}>FREE</Typography>
               </Box>
               
               {/* Tax Breakdown */}
               <Box sx={{ 
-                mb: 2,
-                p: 2,
-                backgroundColor: '#f8f9fa',
-                borderRadius: 2
+                mb: 3,
+                p: 3,
+                backgroundColor: '#FAF9F7',
+                borderRadius: '8px',
+                border: '1px solid #E5E5E5'
               }}>
-                <Typography sx={{ fontWeight: 500, mb: 1 }}>Tax Breakdown</Typography>
-                <Box sx={{ display: 'flex', justifyContent: 'space-between', mb: 0.5 }}>
-                  <Typography variant="body2" color="text.secondary">Sales Tax (8%)</Typography>
-                  <Typography variant="body2" sx={{ fontWeight: 500 }}>${(cartTotal * 0.08).toFixed(2)}</Typography>
+                <Typography sx={{ fontWeight: 600, mb: 2, color: '#212121' }}>Tax Breakdown</Typography>
+                <Box sx={{ display: 'flex', justifyContent: 'space-between', mb: 1 }}>
+                  <Typography variant="body2" sx={{ color: '#555555' }}>Sales Tax (8%)</Typography>
+                  <Typography variant="body2" sx={{ fontWeight: 600, color: '#212121' }}>${(cartTotal * 0.08).toFixed(2)}</Typography>
                 </Box>
-                <Box sx={{ display: 'flex', justifyContent: 'space-between', mb: 0.5 }}>
-                  <Typography variant="body2" color="text.secondary">City Tax (1.5%)</Typography>
-                  <Typography variant="body2" sx={{ fontWeight: 500 }}>${(cartTotal * 0.015).toFixed(2)}</Typography>
+                <Box sx={{ display: 'flex', justifyContent: 'space-between', mb: 1 }}>
+                  <Typography variant="body2" sx={{ color: '#555555' }}>City Tax (1.5%)</Typography>
+                  <Typography variant="body2" sx={{ fontWeight: 600, color: '#212121' }}>${(cartTotal * 0.015).toFixed(2)}</Typography>
                 </Box>
-                <Box sx={{ display: 'flex', justifyContent: 'space-between', mb: 0.5 }}>
-                  <Typography variant="body2" color="text.secondary">State Tax (2%)</Typography>
-                  <Typography variant="body2" sx={{ fontWeight: 500 }}>${(cartTotal * 0.02).toFixed(2)}</Typography>
+                <Box sx={{ display: 'flex', justifyContent: 'space-between', mb: 1 }}>
+                  <Typography variant="body2" sx={{ color: '#555555' }}>State Tax (2%)</Typography>
+                  <Typography variant="body2" sx={{ fontWeight: 600, color: '#212121' }}>${(cartTotal * 0.02).toFixed(2)}</Typography>
                 </Box>
-                <Divider sx={{ my: 1 }} />
+                <Divider sx={{ my: 2 }} />
                 <Box sx={{ display: 'flex', justifyContent: 'space-between' }}>
-                  <Typography sx={{ fontWeight: 600 }}>Total Tax</Typography>
-                  <Typography sx={{ fontWeight: 600, color: '#dc3545' }}>${(cartTotal * 0.115).toFixed(2)}</Typography>
+                  <Typography sx={{ fontWeight: 600, color: '#212121' }}>Total Tax</Typography>
+                  <Typography sx={{ fontWeight: 600, color: '#D32F2F' }}>${(cartTotal * 0.115).toFixed(2)}</Typography>
                 </Box>
               </Box>
               
@@ -414,15 +461,15 @@ export default function CartPage() {
                 display: 'flex', 
                 justifyContent: 'space-between', 
                 mb: 4,
-                p: 3,
-                backgroundColor: '#8B7355',
-                borderRadius: 2,
+                p: 4,
+                backgroundColor: '#C49A6C',
+                borderRadius: '12px',
                 color: 'white'
               }}>
-                <Typography variant="h6" sx={{ fontWeight: 700, color: 'white' }}>
+                <Typography variant="h6" sx={{ fontWeight: 700, color: 'white', fontSize: '1.2rem' }}>
                   Total
                 </Typography>
-                <Typography variant="h5" sx={{ fontWeight: 700, color: 'white' }}>
+                <Typography variant="h5" sx={{ fontWeight: 700, color: 'white', fontSize: '1.5rem' }}>
                   ${(cartTotal * 1.115).toFixed(2)}
                 </Typography>
               </Box>
@@ -435,43 +482,49 @@ export default function CartPage() {
                 href="/checkout"
                 sx={{ 
                   mb: 3,
-                  py: 2,
+                  py: 2.5,
                   fontSize: '1.1rem',
                   fontWeight: 600,
-                  borderRadius: 2,
-                  backgroundColor: '#8B7355',
+                  borderRadius: '8px',
+                  backgroundColor: '#4E342E',
+                  textTransform: 'none',
                   '&:hover': {
-                    backgroundColor: '#6B5A45',
-                  }
+                    backgroundColor: '#3E2723',
+                    transform: 'translateY(-2px)',
+                    boxShadow: '0 6px 20px rgba(78, 52, 46, 0.4)'
+                  },
+                  transition: 'all 0.3s ease'
                 }}
               >
                 Proceed to Checkout
               </Button>
 
-              <Typography variant="body2" color="text.secondary" textAlign="center" sx={{
-                backgroundColor: '#e8f5e8',
-                p: 2,
-                borderRadius: 2,
-                color: '#28a745',
-                fontWeight: 500,
-                mb: 2
+              <Typography variant="body2" textAlign="center" sx={{
+                backgroundColor: '#E8F5E8',
+                p: 3,
+                borderRadius: '8px',
+                color: '#27AE60',
+                fontWeight: 600,
+                mb: 2,
+                border: '1px solid #C8E6C9'
               }}>
                 🚚 Free shipping on orders over $500
               </Typography>
 
               {/* Tax Information */}
               <Box sx={{
-                backgroundColor: '#f8f9fa',
-                p: 2,
-                borderRadius: 2,
-                border: '1px solid #e9ecef'
+                backgroundColor: '#FAF9F7',
+                p: 3,
+                borderRadius: '8px',
+                border: '1px solid #E5E5E5'
               }}>
-                <Typography variant="body2" color="text.secondary" sx={{ 
-                  fontSize: '0.75rem',
-                  lineHeight: 1.4,
-                  textAlign: 'center'
+                <Typography variant="body2" sx={{ 
+                  fontSize: '0.8rem',
+                  lineHeight: 1.5,
+                  textAlign: 'center',
+                  color: '#555555'
                 }}>
-                  <strong>Tax Information:</strong><br />
+                  <strong style={{ color: '#212121' }}>Tax Information:</strong><br />
                   Sales tax calculated based on your location.<br />
                   Final tax amount may vary at checkout.
                 </Typography>
@@ -482,51 +535,11 @@ export default function CartPage() {
           {/* Promo Code */}
           <Card sx={{ 
             mt: 3,
-            borderRadius: 3,
-            boxShadow: '0 2px 8px rgba(0,0,0,0.1)'
+            borderRadius: '16px',
+            boxShadow: '0 4px 12px rgba(0,0,0,0.08)',
+            border: '1px solid #E5E5E5'
           }}>
-            <CardContent sx={{ p: 3 }}>
-              <Typography variant="h6" gutterBottom sx={{ 
-                fontWeight: 600,
-                color: '#2D2D2D',
-                mb: 2
-              }}>
-                Promo Code
-              </Typography>
-              <TextField
-                fullWidth
-                placeholder="Enter promo code"
-                size="small"
-                sx={{ 
-                  mb: 2,
-                  '& .MuiOutlinedInput-root': {
-                    borderRadius: 2,
-                    '&:hover .MuiOutlinedInput-notchedOutline': {
-                      borderColor: '#667eea',
-                    },
-                    '&.Mui-focused .MuiOutlinedInput-notchedOutline': {
-                      borderColor: '#667eea',
-                    },
-                  },
-                }}
-              />
-              <Button 
-                variant="outlined" 
-                fullWidth
-                sx={{
-                  py: 1.5,
-                  borderRadius: 2,
-                  borderColor: '#667eea',
-                  color: '#8B7355',
-                  '&:hover': {
-                    borderColor: '#5a6fd8',
-                    backgroundColor: 'rgba(102, 126, 234, 0.04)',
-                  }
-                }}
-              >
-                Apply Code
-              </Button>
-            </CardContent>
+         
             </Card>
           </Box>
         </Box>

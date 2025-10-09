@@ -2,24 +2,45 @@
 
 :root {
   /* Primary Colors */
-  --primary: #8B7355;
-  --primary-light: #A98B69;
-  --primary-dark: #6B5A45;
+  --primary: #4E342E;
+  --primary-light: #6D4C41;
+  --primary-dark: #3E2723;
+  
+  /* Secondary Colors */
+  --secondary: #C49A6C;
+  --secondary-light: #D4B896;
+  --secondary-dark: #B08A5A;
   
   /* Neutral Foundation */
-  --background: #FAF7F2;
+  --background: #FAF9F7;
   --surface: #FFFFFF;
-  --text-primary: #2D2D2D;
-  --text-secondary: #666666;
+  --text-primary: #212121;
+  --text-secondary: #555555;
   --text-tertiary: #999999;
   --border: #E5E5E5;
   
   /* Accent Colors */
-  --accent-warm: #D4A76A;
-  --accent-cool: #7A9E9F;
+  --accent-warm: #D7CCC8;
+  --accent-golden: #C49A6C;
   --success: #27AE60;
-  --error: #E74C3C;
+  --error: #D32F2F;
   --warning: #F39C12;
+  
+  /* Typography */
+  --font-family: 'Poppins', sans-serif;
+  
+  /* Spacing */
+  --section-padding: 4rem 2rem;
+  --card-gap: 1.5rem;
+  --element-gap: 1rem;
+  
+  /* Border Radius */
+  --border-radius: 16px;
+  --border-radius-small: 8px;
+  
+  /* Shadows */
+  --shadow-card: 0 4px 12px rgba(0,0,0,0.08);
+  --shadow-hover: 0 8px 24px rgba(0,0,0,0.12);
   
   /* Legacy variables for compatibility */
   --foreground: var(--text-primary);
