@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Generate Furniture Placeholder Images</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 20px; }
+        canvas { border: 1px solid #ccc; margin: 10px; }
+        .controls { margin: 20px 0; }
+        button { padding: 10px 20px; margin: 5px; }
+    </style>
+</head>
+<body>
+    <h1>Furniture Placeholder Image Generator</h1>
+    <div class="controls">
+        <button onclick="generateAllImages()">Generate All Images</button>
+        <button onclick="downloadAll()">Download All</button>
+    </div>
+    
+    <div id="canvas-container"></div>
+
+    <script>
+        const furnitureCategories = [
+            { name: 'Sofa', color: '#8B4513', icon: '🛋️' },
+            { name: 'Bed', color: '#D2691E', icon: '🛏️' },
+            { name: 'Chair', color: '#CD853F', icon: '🪑' },
+            { name: 'Table', color: '#DEB887', icon: '🪑' },
+            { name: 'Wardrobe', color: '#A0522D', icon: '🚪' },
+            { name: 'Office', color: '#D2B48C', icon: '💼' },
+            { name: 'Outdoor', color: '#BC8F8F', icon: '🌳' },
+            { name: 'Kids', color: '#F4A460', icon: '🧸' },
+            { name: 'Accessories', color: '#DDA0DD', icon: '✨' }
+        ];
+
+        function generateImage(category, index) {
+            const canvas = document.createElement('canvas');
+            canvas.width = 400;
+            canvas.height = 300;
+            const ctx = canvas.getContext('2d');
+            
+            // Background gradient
+            const gradient = ctx.createLinearGradient(0, 0, 400, 300);
+            gradient.addColorStop(0, category.color);
+            gradient.addColorStop(1, lightenColor(category.color, 30));
+            ctx.fillStyle = gradient;
+            ctx.fillRect(0, 0, 400, 300);
+            
+            // Add furniture icon
+            ctx.fillStyle = 'rgba(255, 255, 255, 0.9)';
+            ctx.font = 'bold 60px Arial';
+            ctx.textAlign = 'center';
+            ctx.fillText(category.icon, 200, 120);
+            
+            // Add category name
+            ctx.fillStyle = 'white';
+            ctx.font = 'bold 24px Arial';
+            ctx.fillText(category.name, 200, 160);
+            
+            // Add product number
+            ctx.font = '16px Arial';
+            ctx.fillText(`Product ${index + 1}`, 200, 180);
+            
+            // Add decorative elements
+            ctx.strokeStyle = 'rgba(255, 255, 255, 0.3)';
+            ctx.lineWidth = 2;
+            ctx.beginPath();
+            ctx.arc(200, 200, 50, 0, 2 * Math.PI);
+            ctx.stroke();
+            
+            canvas.id = `${category.name.toLowerCase()}-${index}`;
+            document.getElementById('canvas-container').appendChild(canvas);
+            
+            return canvas;
+        }
+
+        function lightenColor(color, percent) {
+            const num = parseInt(color.replace("#", ""), 16);
+            const amt = Math.round(2.55 * percent);
+            const R = (num >> 16) + amt;
+            const G = (num >> 8 & 0x00FF) + amt;
+            const B = (num & 0x0000FF) + amt;
+            return "#" + (0x1000000 + (R < 255 ? R < 1 ? 0 : R : 255) * 0x10000 +
+                (G < 255 ? G < 1 ? 0 : G : 255) * 0x100 +
+                (B < 255 ? B < 1 ? 0 : B : 255)).toString(16).slice(1);
+        }
+
+        function generateAllImages() {
+            document.getElementById('canvas-container').innerHTML = '';
+            
+            furnitureCategories.forEach((category, categoryIndex) => {
+                for (let i = 0; i < 5; i++) {
+                    generateImage(category, i);
+                }
+            });
+        }
+
+        function downloadAll() {
+            const canvases = document.querySelectorAll('canvas');
+            canvases.forEach((canvas, index) => {
+                const link = document.createElement('a');
+                link.download = `furniture-${index + 1}.png`;
+                link.href = canvas.toDataURL('image/png');
+                link.click();
+            });
+        }
+
+        // Generate images on page load
+        window.onload = function() {
+            generateAllImages();
+        };
+    </script>
+</body>
+</html>
+
+
+
+
+
+
+
+
